@@ -1,0 +1,45 @@
+{
+  "name": "Matchline invoice intake",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "matchline-intake",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "intake-webhook",
+      "name": "Intake event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "6db88ba1-0841-455d-b2d4-32b4dc6d0111"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/api/cases",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": {}
+      },
+      "id": "process-intake",
+      "name": "Process invoice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    }
+  ],
+  "connections": {
+    "Intake event": {
+      "main": [[{"node": "Process invoice", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1"},
+  "active": false
+}

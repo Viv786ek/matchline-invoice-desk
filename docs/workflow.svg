@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="300" viewBox="0 0 1100 300" role="img" aria-labelledby="title desc">
+  <title id="title">Matchline invoice review workflow</title>
+  <desc id="desc">Invoice intake flows through matching and policy retrieval to human review. The API stores cases and evidence in the database.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#26394c"/>
+      <stop offset="1" stop-color="#162332"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#8ba0b5" opacity=".19"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#a1b0be"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="300" rx="18" fill="url(#background)"/>
+  <rect width="1100" height="300" rx="18" fill="url(#dots)"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="35" y="39" font-size="12" font-weight="700" letter-spacing="2.4" fill="#f49a78">MATCHLINE  /  WORKFLOW</text>
+    <g fill="none" stroke="#a1b0be" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M245 132H295"/>
+      <path d="M510 132H560"/>
+      <path d="M775 132H825"/>
+    </g>
+    <g>
+      <rect x="35" y="66" width="210" height="131" rx="12" fill="#304357" stroke="#546779"/>
+      <rect x="295" y="66" width="215" height="131" rx="12" fill="#304357" stroke="#546779"/>
+      <rect x="560" y="66" width="215" height="131" rx="12" fill="#304357" stroke="#546779"/>
+      <rect x="825" y="66" width="240" height="131" rx="12" fill="#493b36" stroke="#a56a54"/>
+    </g>
+    <g font-size="11" font-weight="700" letter-spacing="1.5" fill="#a6b8c9">
+      <text x="54" y="92">01  ·  INTAKE</text>
+      <text x="314" y="92">02  ·  MATCH</text>
+      <text x="579" y="92">03  ·  RETRIEVE</text>
+      <text x="844" y="92" fill="#f4a486">04  ·  REVIEW</text>
+    </g>
+    <g font-size="19" font-weight="700" fill="#f7f5ef">
+      <text x="54" y="121">Invoice text</text>
+      <text x="314" y="121">Order &amp; receipt</text>
+      <text x="579" y="121">Policy evidence</text>
+      <text x="844" y="121">Human decision</text>
+    </g>
+    <g font-size="13" fill="#c1cdd8">
+      <text x="54" y="151">Parse labelled fields</text>
+      <text x="54" y="169">and intake metadata</text>
+      <text x="314" y="151">Apply customer</text>
+      <text x="314" y="169">matching tolerances</text>
+      <text x="579" y="151">Hybrid search and</text>
+      <text x="579" y="169">learned reranking</text>
+      <text x="844" y="151">Record approval,</text>
+      <text x="844" y="169">rejection or correction</text>
+    </g>
+    <path d="M35 224H1065" stroke="#526478" stroke-width="1"/>
+    <text x="35" y="252" fill="#dbe3ea" font-size="13" font-weight="700">FastAPI</text>
+    <text x="111" y="252" fill="#aebdcc" font-size="13">· workflow orchestration</text>
+    <text x="420" y="252" fill="#dbe3ea" font-size="13" font-weight="700">PostgreSQL / pgvector</text>
+    <text x="583" y="252" fill="#aebdcc" font-size="13">· cases, documents and events</text>
+    <text x="1065" y="252" text-anchor="end" fill="#aebdcc" font-size="13">React workspace</text>
+  </g>
+</svg>

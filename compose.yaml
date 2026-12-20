@@ -1,0 +1,40 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: matchline
+      POSTGRES_USER: matchline
+      POSTGRES_PASSWORD: ${MATCHLINE_DB_PASSWORD:?Set MATCHLINE_DB_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U matchline -d matchline"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://matchline:${MATCHLINE_DB_PASSWORD:?Set MATCHLINE_DB_PASSWORD in .env}@db:5432/matchline
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      MODEL_INPUT_USD_PER_M: ${MODEL_INPUT_USD_PER_M:-}
+      MODEL_OUTPUT_USD_PER_M: ${MODEL_OUTPUT_USD_PER_M:-}
+    depends_on:
+      db:
+        condition: service_healthy
+  n8n:
+    image: n8nio/n8n:latest
+    profiles: ["automation"]
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./automation:/workflows:ro
+    depends_on:
+      - api
+volumes:
+  postgres_data:
+  n8n_data:

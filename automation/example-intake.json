@@ -1,0 +1,13 @@
+{
+  "event_id": "harbor-supplier-event-4901",
+  "profile": "harbor",
+  "invoice_text": "Invoice: INV-4901\nVendor: Harbor Components\nPO: PO-4901\nCurrency: USD\nQuantity: 50\nUnit price: 26.00\nTotal: 1300.00",
+  "purchase_order": {
+    "reference": "PO-4901",
+    "vendor": "Harbor Components",
+    "currency": "USD",
+    "quantity": 50,
+    "unit_price": 25,
+    "received_quantity": 50
+  }
+}

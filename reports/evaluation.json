@@ -1,0 +1,272 @@
+{
+  "dataset_version": "policies-v1 / invoices-v1",
+  "retrieval": {
+    "baseline_top1": 0.5,
+    "reranked_top1": 0.75,
+    "recall_at_3": 1.0,
+    "precision_at_3": 0.3333,
+    "mrr_at_3": 0.8542
+  },
+  "workflow": {
+    "outcome_accuracy": 1.0,
+    "citation_correctness": 1.0,
+    "numeric_support_proxy": 1.0,
+    "answer_relevance_proxy": 1.0
+  },
+  "cases": [
+    {
+      "query": "The supplier billed 51 per unit against an order price of 48. What policy applies?",
+      "expected": "price",
+      "baseline": [
+        "price",
+        "total",
+        "missing"
+      ],
+      "reranked": [
+        "price",
+        "quantity",
+        "vendor"
+      ],
+      "baseline_hit": true,
+      "reranked_hit": true,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 36.54
+    },
+    {
+      "query": "Only 180 of 200 billed units arrived. Which rule applies?",
+      "expected": "quantity",
+      "baseline": [
+        "quantity",
+        "total",
+        "missing"
+      ],
+      "reranked": [
+        "quantity",
+        "total",
+        "missing"
+      ],
+      "baseline_hit": true,
+      "reranked_hit": true,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 30.02
+    },
+    {
+      "query": "A second invoice from the same vendor uses the same reference.",
+      "expected": "duplicate",
+      "baseline": [
+        "vendor",
+        "duplicate",
+        "missing"
+      ],
+      "reranked": [
+        "duplicate",
+        "vendor",
+        "missing"
+      ],
+      "baseline_hit": false,
+      "reranked_hit": true,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 30.58
+    },
+    {
+      "query": "The invoice is EUR while its purchase order is USD.",
+      "expected": "currency",
+      "baseline": [
+        "vendor",
+        "missing",
+        "currency"
+      ],
+      "reranked": [
+        "vendor",
+        "currency",
+        "missing"
+      ],
+      "baseline_hit": false,
+      "reranked_hit": false,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank": 0.5,
+      "latency_ms": 26.25
+    },
+    {
+      "query": "The invoice has no total or invoice number.",
+      "expected": "missing",
+      "baseline": [
+        "total",
+        "missing",
+        "currency"
+      ],
+      "reranked": [
+        "total",
+        "duplicate",
+        "missing"
+      ],
+      "baseline_hit": false,
+      "reranked_hit": false,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank": 0.3333333333333333,
+      "latency_ms": 29.86
+    },
+    {
+      "query": "The total is 400 but 5 units at 50 should be 250.",
+      "expected": "total",
+      "baseline": [
+        "quantity",
+        "missing",
+        "total"
+      ],
+      "reranked": [
+        "total",
+        "quantity",
+        "missing"
+      ],
+      "baseline_hit": false,
+      "reranked_hit": true,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 33.18
+    },
+    {
+      "query": "The supplier name and PO number are different from the order.",
+      "expected": "vendor",
+      "baseline": [
+        "vendor",
+        "approval",
+        "missing"
+      ],
+      "reranked": [
+        "vendor",
+        "missing",
+        "currency"
+      ],
+      "baseline_hit": true,
+      "reranked_hit": true,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 34.83
+    },
+    {
+      "query": "A reviewer wants to reject the case and record a reason.",
+      "expected": "approval",
+      "baseline": [
+        "approval",
+        "price",
+        "quantity"
+      ],
+      "reranked": [
+        "approval",
+        "price",
+        "quantity"
+      ],
+      "baseline_hit": true,
+      "reranked_hit": true,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333333333333333,
+      "reciprocal_rank": 1.0,
+      "latency_ms": 30.59
+    }
+  ],
+  "outcomes": [
+    {
+      "invoice": "INV-1048",
+      "expected": [
+        "price"
+      ],
+      "actual": [
+        "price"
+      ],
+      "outcome_correct": true,
+      "citation_correct": true,
+      "numeric_support": 1.0,
+      "answer_relevance": 1.0
+    },
+    {
+      "invoice": "INV-1047",
+      "expected": [
+        "quantity"
+      ],
+      "actual": [
+        "quantity"
+      ],
+      "outcome_correct": true,
+      "citation_correct": true,
+      "numeric_support": 1.0,
+      "answer_relevance": 1.0
+    },
+    {
+      "invoice": "INV-1046",
+      "expected": [],
+      "actual": [],
+      "outcome_correct": true,
+      "citation_correct": true,
+      "numeric_support": 1.0,
+      "answer_relevance": 1.0
+    },
+    {
+      "invoice": "INV-1045",
+      "expected": [
+        "price"
+      ],
+      "actual": [
+        "price"
+      ],
+      "outcome_correct": true,
+      "citation_correct": true,
+      "numeric_support": 1.0,
+      "answer_relevance": 1.0
+    },
+    {
+      "invoice": "INV-1044",
+      "expected": [],
+      "actual": [],
+      "outcome_correct": true,
+      "citation_correct": true,
+      "numeric_support": 1.0,
+      "answer_relevance": 1.0
+    },
+    {
+      "invoice": "INV-1043",
+      "expected": [],
+      "actual": [],
+      "outcome_correct": true,
+      "citation_correct": true,
+      "numeric_support": 1.0,
+      "answer_relevance": 1.0
+    },
+    {
+      "invoice": "INV-1042",
+      "expected": [
+        "quantity"
+      ],
+      "actual": [
+        "quantity"
+      ],
+      "outcome_correct": true,
+      "citation_correct": true,
+      "numeric_support": 1.0,
+      "answer_relevance": 1.0
+    },
+    {
+      "invoice": "INV-1041",
+      "expected": [],
+      "actual": [],
+      "outcome_correct": true,
+      "citation_correct": true,
+      "numeric_support": 1.0,
+      "answer_relevance": 1.0
+    }
+  ],
+  "elapsed_ms": 334.54,
+  "model": "local deterministic explanations",
+  "tokens": 0,
+  "cost_usd": null
+}
